@@ -248,7 +248,7 @@ nav a{color:#0b1629}nav .logo{color:#fff;display:flex;align-items:center;gap:11p
 </style>
 <section class="band con" id="contact" style="background:#14284b;color:#fff"><div class="in"><h2>Contact</h2><p style="font-size:clamp(18px,2.4vw,26px);margin-top:14px"><a href="mailto:harmanjits6969@gmail.com">harmanjits6969@gmail.com</a></p>
 <ul class="prf" id="prf"><li>LinkedIn<small>Coming soon</small></li><li>ORCID<small>Coming soon</small></li><li>Google Scholar<small>Coming soon</small></li></ul></div></section>
-<footer class="band end small"><div class="in"><b>Harmanjeet Singh</b><p>Facts behind the Nalanda timeline: Nalanda University Act 2010 and the UNESCO World Heritage listing of 2016.</p><a href="#top">Back to top</a></div></footer>
+<footer class="band end small"><div class="in"><b>Harmanjeet Singh</b><p id="vc" hidden></p><p>Facts behind the Nalanda timeline: Nalanda University Act 2010 and the UNESCO World Heritage listing of 2016.</p><a href="#top">Back to top</a></div></footer>
 
 <script>
 {
@@ -483,5 +483,15 @@ addEventListener('resize',()=>open&&size());document.addEventListener('visibilit
 $('rfpo').innerHTML=(()=>{const F=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6-14l-12 6-9 9M8-14l12 5 8 11" stroke="#3a2a1c" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path fill="#b3261e" d="M-34-2h13v6h-13zM24 0h13v6H24z"/><g transform="rotate(8)"><path fill="#d9b968" d="M-19-57h40v46h-40z"/><path fill="#fff" d="M-14-60h34v46h-34z"/><path fill="#f0d27a" d="M-21-61h17v7h23v44h-40z"/><path fill="#b3261e" d="M-21-24h40v5h-40zM-13-54h4.500v44H-13z"/><ellipse cx="-3" cy="-39" rx="5.6" ry="7.2" fill="#fff"/><ellipse cx="10" cy="-39" rx="5.6" ry="7.2" fill="#fff"/><circle cx="-1" cy="-38" r="3"/><circle cx="12" cy="-38" r="3"/><path d="M0-29q5 5 10-1" stroke="#222" stroke-width="2.2" fill="none"/><path d="M19-30l9 3 5-9" stroke="#3a2a1c" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>`;
 return`<g transform="translate(560 0)"><path fill="#6d7780" d="M20 96h150v232H20z"/><path fill="#2d2320" d="M30 106h130v212H30z"/><path fill="#cfae5e" d="M36 150h16v44H36zM74 142h16v52H74zM112 150h16v44h-16zM36 224h16v44H36zM74 216h16v52H74zM112 224h16v44h-16z"/><path fill="#e6cd86" d="M55 144h16v50H55zM93 148h16v46H93zM131 144h16v50h-16zM55 218h16v50H55zM93 222h16v46H93z"/><path fill="#fff" d="M30 106h26l-13 34zM56 106h26l-13 34zM82 106h26l-13 34zM108 106h26l-13 34zM134 106h26l-13 34zM30 318h26l-13-34zM56 318h26l-13-34zM82 318h26l-13-34zM108 318h26l-13-34zM134 318h26l-13-34z"/><path fill="#808b94" d="M160 96l76-18v262l-76-12z"/><circle cx="62" cy="68" r="19" fill="#fff"/><circle cx="122" cy="68" r="19" fill="#fff"/><circle cx="69" cy="71" r="8" fill="#b3261e"/><circle cx="129" cy="71" r="8" fill="#b3261e"/><path d="M36 38l44 12M150 38l-44 12" stroke="#3b4349" stroke-width="8" stroke-linecap="round"/></g>${F(900,300,2.5)}<g transform="translate(1085 0)"><path fill="#7a3f1c" d="M-14 60h28v90h-28z"/><circle cy="52" r="24" fill="#94501f"/><path fill="#5a2c12" d="M-46 146h92v30h-92z"/><path fill="#b3261e" d="M-50 174h100v20H-50z"/><path stroke="#b3261e" stroke-width="5" stroke-linecap="round" d="M-34 214v22M0 214v28M34 214v22"/></g><g fill="#fff"><path d="M985 118l40-12 6 26-40 12zM820 70l34 10-7 24-34-10z"/></g>`})();
 const h=()=>{if(['#run','#farm','#budget'].includes(location.hash)&&!open)openG()};addEventListener('hashchange',h);h()}
+</script>
+<script>
+/* visitor counter: each browser once as a visitor, every load as an opening. Open the site with ?me once to leave a browser out. */
+(async()=>{const G='https://harmanjeetsingh.goatcounter.com',L={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:k=>{try{localStorage.setItem(k,'1')}catch(e){}}};
+if(/[?&]me\b/.test(location.search))L.set('vc-me');
+const hit=(p,r)=>new Promise(d=>{const i=new Image();i.onload=()=>d(true);i.onerror=()=>d(false);i.src=G+'/count?p='+encodeURIComponent(p)+(r?'&r='+encodeURIComponent(r):'')+'&rnd='+Math.random().toString(36).slice(2)});
+const live=location.hostname=='harmanjeetsingh18.github.io'&&!navigator.webdriver&&!L.get('vc-me');let o=0,v=0;
+if(live){o=await hit('/opened',document.referrer);if(!L.get('vc-seen')&&await hit('/visitors'))L.set('vc-seen');v=L.get('vc-seen')}
+const n=async(p,m)=>{const r=await fetch(G+'/counter/'+encodeURIComponent(p)+'.json');if(!r.ok)throw 0;return Math.max(+String((await r.json()).count).replace(/\D/g,''),m?1:0)};
+try{const [a,b]=await Promise.all([n('/visitors',v),n('/opened',o)]);if(a+b){const f=x=>x.toLocaleString('en-IN');const e=document.getElementById('vc');e.textContent=`${f(a)} ${a==1?'visitor':'visitors'}, opened ${f(b)} ${b==1?'time':'times'}`;e.hidden=false}}catch(e){}})();
 </script>
 </body></html>
