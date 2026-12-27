@@ -491,7 +491,7 @@ if(/[?&]me\b/.test(location.search))L.set('vc-me');
 const hit=(p,r)=>new Promise(d=>{const i=new Image();i.onload=()=>d(true);i.onerror=()=>d(false);i.src=G+'/count?p='+encodeURIComponent(p)+(r?'&r='+encodeURIComponent(r):'')+'&rnd='+Math.random().toString(36).slice(2)});
 const live=location.hostname=='harmanjeetsingh18.github.io'&&!navigator.webdriver&&!L.get('vc-me');let o=0,v=0;
 if(live){o=await hit('/opened',document.referrer);if(!L.get('vc-seen')&&await hit('/visitors'))L.set('vc-seen');v=L.get('vc-seen')}
-const n=async(p,m)=>{const r=await fetch(G+'/counter/'+encodeURIComponent(p)+'.json');if(!r.ok)throw 0;return Math.max(+String((await r.json()).count).replace(/\D/g,''),m?1:0)};
+const n=async(p,m)=>{const r=await fetch(G+'/counter/'+encodeURIComponent(p)+'.json');if(!r.ok&&r.status!=404)throw 0;/* 404 = nothing counted yet */return Math.max(r.ok?+String((await r.json()).count).replace(/\D/g,''):0,m?1:0)};
 try{const [a,b]=await Promise.all([n('/visitors',v),n('/opened',o)]);if(a+b){const f=x=>x.toLocaleString('en-IN');const e=document.getElementById('vc');e.textContent=`${f(a)} ${a==1?'visitor':'visitors'}, opened ${f(b)} ${b==1?'time':'times'}`;e.hidden=false}}catch(e){}})();
 </script>
 </body></html>
